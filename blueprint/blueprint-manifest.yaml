@@ -2,7 +2,7 @@ spec: odm-blueprint-manifest
 specVersion: 1.0.0
 name: gcp-postgres-bigquery-ingest-dpds
 displayName: "GCP: PostgreSQL → BigQuery ingest (DPDS-driven)"
-version: 1.0.3
+version: 1.1.0
 description: >
   Provisions BigQuery dataset, GCS staging, and a Cloud Run Job that runs a dlt-based
   extractor driven by a DPDS-aligned data-product-descriptor.json (rendered from Velocity templates).
@@ -125,6 +125,16 @@ parameters:
       label: Owner Name
       description: >-
         Reserved key. Owner display name; auto-filled from your profile.
+      formType: text
+
+  - key: dpTeamId
+    type: string
+    required: false
+    default: ""
+    ui:
+      group: Ownership
+      label: Team ID
+      description: Blindata team code
       formType: text
 
   # ----- GCP / Environment -----------------------------------------------------

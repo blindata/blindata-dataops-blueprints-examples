@@ -20,6 +20,9 @@ This repository is the **instantiated data product** created from the **GCP Post
 - **Domain:** `${dpDomain}`
 - **Data product version:** `${data_product_version}`
 - **Owner:** ${dpOwnerName} (`${dpOwnerId}`)
+#if($dpTeamId && $dpTeamId != "")
+- **Team:** `${dpTeamId}`
+#end
 
 ${h}${h} Use case
 

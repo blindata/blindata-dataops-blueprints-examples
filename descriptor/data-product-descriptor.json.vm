@@ -6,7 +6,7 @@
 ## descriptor.
 #set($d = '$')
 {
-  "dataProductDescriptor": "1.0.0",
+  "dataProductDescriptor": "1.1.0",
   "info": {
     "name": "${dpName}",
 #if($dpFqn && $dpFqn != "")
@@ -25,6 +25,18 @@
     "version": "${data_product_version}",
     "domain": "${dpDomain}",
     "owner": {"id": "${dpOwnerId}"},
+#if($dpTeamId && $dpTeamId != "")
+    "team": {
+      "id": "${dpTeamId}",
+      "members": [
+        {
+          "username": "${dpOwnerId}",
+          "name": "${dpOwnerName}",
+          "role": "owner"
+        }
+      ]
+    },
+#end
     "contactPoints": [
       {
         "name": "${dpOwnerName}",
